@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة المستخدم - بنك السلام</title>
+</head>
+<body>
+  <h2>جارٍ تحميل لوحة المستخدم...</h2>
+  <div id="content"></div>
+
+  <script>
+    async function loadDashboardUser() {
+      const token = localStorage.getItem('jwt_token');
+      if (!token) {
+        alert('يرجى تسجيل الدخول أولاً');
+        window.location.href = '/login_user';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/dashboard_user', {
+          headers: {
+            'Authorization': 'Bearer ' + token
+          }
+        });
+
+        if (response.ok) {
+          const html = await response.text();
+          document.getElementById('content').innerHTML = html;
+        } else {
+          alert('فشل تحميل لوحة المستخدم، الرجاء تسجيل الدخول مرة أخرى');
+          localStorage.removeItem('jwt_token');
+          window.location.href = '/login_user';
+        }
+      } catch (err) {
+        alert('حدث خطأ في الاتصال بالخادم');
+        console.error(err);
+      }
+    }
+
+    loadDashboardUser();
+
+</script>
+
+  </script>
+</body>
+</html>

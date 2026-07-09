@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مصرف السلام</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="https://play-lh.googleusercontent.com/jLYCB7_dJ8w3rIA2mFfX586UeetIIcgFyh8jdOIrAeiXjpUuvTWLgShmQkCSySbtEg">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #fff;
+            color: #0C1833;
+        }
+
+        nav {
+            background-color: #0C1833;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+        }
+
+        .navbar {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            position: relative;
+        }
+
+        .navbar > li > a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background-color: #F15A29;
+            border-radius: 6px;
+            min-width: 150px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #e04e1f;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .static-image-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: cover;
+            border-bottom: 3px solid #F15A29;
+        }
+
+        .centered-text {
+            text-align: right;
+            font-size: 20px;
+            margin: 20px 40px;
+            font-weight: bold;
+        }
+
+        .section-path {
+            color: #F15A29;
+        }
+
+        .sub-unit {
+            color: gray;
+        }
+
+        .sub-title-with-line {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .orange-line {
+            width: 250px;
+            height: 3px;
+            background-color: #F15A29;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .description {
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: right;
+            font-size: 20px;
+            line-height: 1.8;
+            direction: rtl;
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: #F15A29;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .dropdown-menu {
+                right: auto;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <img src="{{ url_for('static', filename='images/download (9).png') }}" alt="...">
+            <ul class="navbar">
+                <li class="dropdown">
+                    <a href="#">الدخول</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('login_user') }}">مستخدم</a></li>
+                        <li><a href="{{ url_for('login') }}">مسؤول</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">|</a></li>
+                <li><a href="#">خدمات</a></li>
+                <li><a href="#">|</a></li>
+                <li><a href="#">المالية</a></li>
+                <li><a href="#">|</a></li>
+                <li><a href="#">الدعم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="static-image-wrapper">
+         <img src="{{ url_for('static', filename='images/download (31).jpeg') }}" alt="...">
+    </div>
+
+    <div class="centered-text">
+        <span class="section-path">قطاع إدارة المخاطر &gt;</span>
+        <span class="sub-unit">خلية إدارة المخاطر</span>
+    </div>
+
+    <div class="sub-title-with-line">
+        تطبيق الأوضاع الضاغطة
+        <div class="orange-line"></div>
+    </div>
+
+    <p class="description">
+        <span class="highlight">تطبيق الأوضاع الضاغطة</span> في <span class="highlight">بنك السلام</span> هو أداة ذكية تم تطويرها خصيصًا لدعم <span class="highlight">الموظفين</span> أثناء فترات <span class="highlight">العمل المكثف</span> أو <span class="highlight">المواقف المهنية الصعبة</span>. يهدف التطبيق إلى تعزيز قدرة <span class="highlight">الفريق</span> على التكيف مع <span class="highlight">ضغوط العمل اليومية</span>، من خلال آليات مبتكرة تُمكّن <span class="highlight">المستخدم</span> من تقييم حالته <span class="highlight">النفسية</span> و<span class="highlight">المهنية</span>.
+    </p>
+
+</body>
+</html>

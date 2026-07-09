@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة تحكم بنك السلام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            direction: rtl;
+        }
+
+        .sidebar {
+            background-color: #0C1833;
+            width: 250px;
+            height: 100vh;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo img {
+            max-width: 200px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            width: 100%;
+        }
+
+        .sidebar ul li {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 6px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #F15A29;
+            color: white;
+        }
+
+        .main-content {
+            margin-right: 250px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #0C1833;
+            font-size: 28px;
+        }
+
+        .form-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 850px;
+            margin-bottom: 40px;
+        }
+
+        .form-card h3 {
+            color: #F15A29;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #0C1833;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(to left, #F15A29, #d14e22);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .btn-edit {
+            background-color: #F15A29;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            margin-left: 6px;
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background-color: #d32f2f;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/download (9).png') }}" alt="لوغو بنك السلام">
+        </div>
+        <ul>
+            <li>إدارة الحسابات</li>
+            <li onclick="location.href='تقارير.html'">تقارير</li>
+            <li onclick="location.href='الاعدادات.html'">الإعدادات</li>
+            <li><a href="{{ url_for('logout') }}" style="color: #ffffff; text-decoration: none;">تسجيل الخروج</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>مرحبًا بك، مدير بنك السلام</h1>
+        </div>
+
+        <!-- عرض رسائل الفلاش -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div style="margin-bottom:20px;">
+              {% for category, message in messages %}
+                <div style="padding:10px; border-radius:6px; margin-bottom:5px; 
+                            color: {% if category == 'success' %}#155724{% else %}#721c24{% endif %}; 
+                            background-color: {% if category == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; 
+                            border: 1px solid {% if category == 'success' %}#c3e6cb{% else %}#f5c6cb{% endif %};">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- نموذج إنشاء الموظف -->
+        <div class="form-card">
+            <h3>إنشاء حساب موظف جديد</h3>
+            <form method="POST" action="{{ url_for('dashboard') }}">
+                <label for="fullname">الاسم الكامل:</label>
+                <input type="text" id="fullname" name="fullname" required>
+
+                <label for="username">اسم المستخدم:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="email">البريد الإلكتروني:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="role">الدور:</label>
+                <select id="role" name="role" required>
+                    <option value="موظف">موظف</option>
+                    <option value="مدير">مدير</option>
+                </select>
+
+                <button type="submit">إنشاء الحساب</button>
+            </form>
+        </div>
+
+        <!-- جدول عرض المستخدمين -->
+        <div class="form-card">
+            <h3>قائمة المستخدمين</h3>
+            <table id="usersTable">
+                <thead>
+                    <tr>
+                        <th>اسم المستخدم</th>
+                        <th>الاسم الكامل</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الدور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.fullname }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

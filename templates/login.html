@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل دخول المسؤول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #0C1833, #1e3557);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .admin-container {
+      background: #ffffff;
+      backdrop-filter: none;
+      border-radius: 20px;
+      padding: 50px 40px;
+      width: 380px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      color: #0C1833;
+      position: relative;
+    }
+
+    .admin-container::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -20%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #F15A29, transparent);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .admin-box {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 15px;
+      color: #555;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #0C1833;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .forgot {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .forgot a {
+      font-size: 13px;
+      color: #F15A29;
+      text-decoration: none;
+    }
+
+    button {
+      background-color: #F15A29;
+      color: white;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #d84e22;
+    }
+
+    .icon-top {
+      text-align: center;
+      font-size: 50px;
+      color: #F15A29;
+      margin-bottom: 20px;
+    }
+
+    .flash-message {
+      color: red;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-box">
+      <div class="icon-top">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h1>تسجيل دخول المسؤول</h1>
+      <p>يرجى إدخال بيانات الدخول للمتابعة</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash-message">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+      <form action="/login" method="POST">
+
+        <label for="email">البريد الإداري</label>
+        <input type="email" id="email" name="email" placeholder="admin@bank.com" required />
+
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+        <div class="forgot">
+          <a href="#">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit">دخول</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

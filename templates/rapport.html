@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>توليد التقرير</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      padding: 50px 20px;
+      text-align: center;
+      background: #0C1833;
+      color: white;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+    .upload-box {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      max-width: 500px;
+      margin: auto;
+      color: #0C1833;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-sizing: border-box;
+      direction: rtl;
+      text-align: right;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="file"],
+    select {
+      margin-top: 10px;
+      display: block;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      direction: rtl;
+    }
+    button {
+      margin-top: 25px;
+      background-color: #F15A29;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #d44e22;
+    }
+    .report-section {
+      margin-top: 50px;
+      text-align: right;
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 900px;
+      margin: 50px auto 0;
+      direction: rtl;
+    }
+    a.download-link {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #F15A29;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+    a.download-link:hover {
+      background-color: #d44e22;
+    }
+    @media (max-width: 500px) {
+      body {
+        padding: 20px 15px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .upload-box {
+        padding: 20px 15px;
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    function validateReportForm() {
+      const file1 = document.getElementById('generated_excel').files[0];
+      const file2 = document.getElementById('past_dataset').files[0];
+      const scenario = document.getElementById('scenario-select').value;
+
+      if (!file1 || !file2 || !scenario) {
+        alert("يرجى تحميل الملفين واختيار سيناريو.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h1>توليد التقرير</h1>
+
+  <div class="upload-box">
+    <form action="/rapportt" method="post" enctype="multipart/form-data" onsubmit="return validateReportForm()">
+      <label for="generated_excel">ملف Excel المُولّد:</label>
+      <input type="file" name="generated_excel" id="generated_excel" accept=".xlsx, .xls" required />
+
+      <label for="past_dataset">بيانات السنة الماضية (dataset):</label>
+      <input type="file" name="past_dataset" id="past_dataset" accept=".xlsx, .xls" required />
+
+      <label for="scenario-select">اختر السيناريو:</label>
+      <select name="scenario" id="scenario-select" required>
+        <option value="">-- الرجاء الاختيار --</option>
+        <option value="تعثر اكبر تمويل ممنوح" {% if selected_scenario == "تعثر اكبر تمويل ممنوح" %}selected{% endif %}>تعثر اكبر تمويل ممنوح</option>
+        <!-- أضف سيناريوهات أخرى هنا -->
+      </select>
+
+      <button type="submit">توليد التقرير</button>
+    </form>
+  </div>
+
+  <!-- Bouton de téléchargement PDF, affiché seulement si la variable pdf_ready est vraie -->
+  {% if pdf_ready %}
+  <form action="{{ url_for('download_pdf') }}" method="get" style="margin-top: 30px; max-width: 500px; margin-left:auto; margin-right:auto;">
+    <button type="submit">تحميل PDF</button>
+  </form>
+  {% endif %}
+
+  <!-- Ici tu peux afficher le rapport HTML généré si tu le souhaites -->
+  <div class="report-section">
+    {{ report_html|safe }}
+  </div>
+
+  
+</body>
+</html>

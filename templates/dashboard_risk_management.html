@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة المخاطر - بنك السلام</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #0C1833, #15294f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    .dashboard {
+      text-align: center;
+      color: white;
+      padding: 40px;
+    }
+
+    .dashboard h1 {
+      font-size: 32px;
+      margin-bottom: 0;
+    }
+
+    .dashboard h2 {
+      font-size: 20px;
+      font-weight: normal;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .btn {
+      background-color: #0C1833;
+      border: 2px solid #F15A29;
+      color: #F15A29;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #F15A29;
+      color: white;
+    }
+
+    .logo {
+      margin: 0 40px;
+    }
+
+    .logo img {
+      width: 150px;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo {
+        margin: 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>قطاع المخاطر</h1>
+    <h2>خلية إدارة المخاطر</h2>
+    <div class="container">
+      <div class="column">
+        <a href="#" class="btn">ASBA ENG</a>
+        <a href="#" class="btn">PD PAR ACT DET</a>
+        <a href="#" class="btn">RISK NET PAR ACT DET</a>
+        <a href="#" class="btn">RISK NET TOP 50</a>
+        <a href="/?secteur=all" class="btn">PD PAR SECTEUR</a>
+        <a href="#" class="btn">RISK NET PAR ZONE</a>
+      </div>
+   
+      <div class="column">
+        <a href="/classement" class="btn">RISK NET PAR SECTEUR</a>
+        <a href="#" class="btn">RISK NET VS PD PAR SECTEUR</a>
+        <a href="#" class="btn">RISK NET VS PD PAR AGENCE</a>
+        <a href="#" class="btn">RISK NET VS PD PAR NIVEAU DE RISK</a>
+        <a href="#" class="btn">RISK NET PAR NIVEAU DE RISK</a>
+        <a href="#" class="btn">PD PAR ZONE</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

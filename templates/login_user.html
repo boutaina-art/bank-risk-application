@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل دخول المستخدم - بنك السلام</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { direction: rtl; height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #0C1833, #15294f); color: white; }
+    .login-container { display: flex; background: white; border-radius: 16px; overflow: hidden; width: 900px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+    .login-left { width: 50%; background: linear-gradient(135deg, #0C1833, #15294f); color: white; padding: 40px 30px; display: flex; flex-direction: column; justify-content: center; }
+    .login-left h1 { font-size: 32px; margin-bottom: 20px; }
+    .login-left span { color: #F15A29; }
+    .login-left .info-box { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid rgba(255,255,255,0.2); }
+    .login-left .info-box h3 { margin: 0; color: #F15A29; }
+    .login-right { width: 50%; padding: 40px; background: #fff; color: #0C1833; display: flex; flex-direction: column; justify-content: center; }
+    .login-right h2 { margin-bottom: 30px; text-align: center; font-size: 24px; }
+    .login-right input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+    .login-right button { padding: 12px; width: 100%; background: #F15A29; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background 0.3s ease; }
+    .login-right button:hover { background: #d84e22; }
+    .error-message { color: red; margin-bottom: 15px; font-size: 14px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-left">
+      <h1>مرحباً بك في <br /><span>خلية إدارة المخاطر</span></h1>
+      <div class="info-box">
+        <h3>⚠️ دخول خاص</h3>
+        <p>هذا النظام مخصص للموظفين فقط ويخضع للرقابة الداخلية.</p>
+      </div>
+    </div>
+    <div class="login-right">
+      <h2>تسجيل الدخول</h2>
+      <div id="errorMsg" class="error-message"></div>
+      <form id="loginForm">
+        <input type="text" id="username" name="username" placeholder="اسم المستخدم" required />
+        <input type="password" id="password" name="password" placeholder="كلمة المرور" required />
+        <button type="submit" id="loginBtn">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.style.display = 'none';
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!username || !password) {
+        errorMsg.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      try {
+        const response = await fetch('/login_user', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert(result.message);
+          // تخزين التوكن في localStorage
+          localStorage.setItem('jwt_token', result.token);
+          // إعادة التوجيه إلى لوحة المستخدم
+          window.location.href = '/dashboard_user';
+        } else {
+          errorMsg.textContent = result.message;
+          errorMsg.style.display = 'block';
+        }
+      } catch (error) {
+        errorMsg.textContent = 'حدث خطأ في الاتصال بالخادم';
+        errorMsg.style.display = 'block';
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>

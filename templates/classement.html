@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>RISK NET حسب القطاع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0C1833, #15294f);
+            color: #fff;
+            padding: 40px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            background-color: #F15A29;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #d84e22;
+        }
+        .secteurs {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            color: black;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: right;
+        }
+        th {
+            background-color: #0C1833;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>RISK NET حسب القطاع</h1>
+
+    <div class="secteurs">
+        {% for secteur in secteurs %}
+            <a href="{{ url_for('classement') }}?secteur={{ secteur }}" class="btn">{{ secteur }}</a>
+        {% endfor %}
+        <a href="{{ url_for('classement') }}?secteur=all" class="btn">عرض الكل</a>
+    </div>
+
+    {% if selected %}
+        <h2>القطاع المختار: {{ selected }}</h2>
+    {% endif %}
+
+    {% if data %}
+
+        <table>
+            <thead>
+                <tr>
+                    {% for col in columns %}
+    <th>{{ col }}</th>
+{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+    <tr>
+        {% for cell in row %}
+            <td>{{ cell }}</td>
+        {% endfor %}
+    </tr>
+{% endfor %}
+
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align:center; color: white;">لا توجد بيانات للعرض.</p>
+    {% endif %}
+
+</body>
+</html>
